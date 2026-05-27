@@ -405,7 +405,18 @@
                     drawText(b + " kWh", 95 + (i * 130), 835 - (b / 300 * 130), "11px Arial", CORES_SOLAR.texto_fatura);
                 });
 
-                gerarQR(ctx, 940, () => gerarBarras(ctx, 940, finalizar));
+                // --- ÁREA DE PAGAMENTO PIX ---
+                const y_pag = 940; // Coordenada Y inicial do QR Code
+
+                // Título opcional para organizar
+                // drawText("PAGUE COM PIX (CÓDIGO SEGURO)", 220, y_pag + 30, "bold 20px Arial", CORES_SOLAR.primaria);
+
+                // Desenha as instruções ao lado do QR Code (X=220)
+                drawText("Escaneie o QR Code ao lado. Pagamento Imediato", 220, y_pag + 60, "18px Arial", CORES_SOLAR.texto_fatura);
+                drawText("Favorecido: José Elvécio Lopes Junior", 220, y_pag + 85, "14px Arial", CORES_SOLAR.texto_fatura);
+
+                // Inicia a geração gráfica do QR Code e Código de Barras
+                gerarQR(ctx, y_pag, () => gerarBarras(ctx, y_pag, finalizar));
             }
 
             if (LOGO_BASE64) {
